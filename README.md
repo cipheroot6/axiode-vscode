@@ -98,5 +98,4 @@ Made with :heart: by the [WakaTime Team][about].
 [plugins status page]: https://wakatime.com/plugin-status
 [winca]: https://github.com/ukoloff/win-ca/tree/master/vscode
 [issues]: https://github.com/wakatime/vscode-wakatime/issues
-[authors]: https://github.com/wakatime/vscode-wakatime/blob/master/AUTHORS
 [about]: https://wakatime.com/about
