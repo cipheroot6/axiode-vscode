@@ -20,7 +20,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run compile:dev
       - run: npm run vscode:prepublish
       - run: npx --yes @vscode/vsce package --allow-star-activation --out axiode-vscode.vsix
