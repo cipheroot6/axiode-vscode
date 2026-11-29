@@ -2,7 +2,7 @@
   "name": "axiode-vscode",
   "displayName": "Axiode",
   "description": "Real-time developer activity tracking for Axiode — sessions, projects, and productivity insights.",
-  "version": "1.0.40",
+  "version": "1.0.42",
   "publisher": "axiode",
   "author": {
     "name": "Axiode"
@@ -107,7 +107,7 @@
         },
         "axiode.apiUrl": {
           "type": "string",
-          "description": "Defaults to https://axiode.vercel.app/api/v1.",
+          "description": "Defaults to https://axiode-heartbeat-api.axiode.workers.dev/api/v1.",
           "scope": "application"
         },
         "axiode.align": {
@@ -131,8 +131,8 @@
         },
         "axiode.status_bar_hide_categories": {
           "type": "boolean",
-          "default": false,
-          "description": "Hide category details in status bar tooltips"
+          "default": true,
+          "description": "Hide category details in status bar"
         },
         "axiode.status_bar_team": {
           "type": "boolean",

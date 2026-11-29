@@ -6,7 +6,16 @@ wakatime-cli
 .vscode-test-web/**
 *.vsix
 npm-debug.log*
+*.log
+*.log*
+logs/
 .DS_Store
 wakatime-master
 tags
 *.zip
+
+# scratch & sensitive files
+headers.txt
+test_script.js
+scratch/
+AGENTS.md

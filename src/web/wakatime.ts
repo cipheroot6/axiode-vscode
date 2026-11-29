@@ -866,22 +866,20 @@ logger: Logger, config: Memento) {
       if (response.status == 200) {
         if (this.showStatusBar) {
           if (parsedJSON.data) this.hasTeamFeatures = parsedJSON.data.has_team_features;
-          let output = parsedJSON.data?.grand_total?.text;
-          if (
-            this.config.get('axiode.status_bar_hide_categories') != 'true' &&
-            parsedJSON.data?.categories?.length > 1
-          ) {
-            output = parsedJSON.data.categories.map((x) => x.text + ' ' + x.name).join(', ');
+          let textOutput = parsedJSON.data?.grand_total?.text;
+          let tooltipOutput = 'Axiode: Today’s coding time. Click to visit dashboard.';
+          
+          if (parsedJSON.data?.categories?.length > 1) {
+            tooltipOutput = parsedJSON.data.categories.map((x: any) => x.name + ': ' + x.text).join('\\n');
           }
-          if (output && output.trim()) {
+
+          if (textOutput && textOutput.trim()) {
             if (this.showCodingActivity) {
-              this.updateStatusBarText(output.trim());
-              this.updateStatusBarTooltip(
-                'Axiode: Today’s coding time. Click to visit dashboard.',
-              );
+              this.updateStatusBarText(textOutput.trim());
+              this.updateStatusBarTooltip(tooltipOutput);
             } else {
               this.updateStatusBarText();
-              this.updateStatusBarTooltip(output.trim());
+              this.updateStatusBarTooltip(textOutput.trim());
             }
           } else {
             this.updateStatusBarText();

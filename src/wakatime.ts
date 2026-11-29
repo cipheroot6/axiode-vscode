@@ -178,7 +178,7 @@ export class Axiode {
       align,
       priority + 2,
     );
-    this.statusBar.name = 'Axiode';
+    this.statusBar.name = 'Axiodwwe';
     this.statusBar.command = COMMAND_DASHBOARD;
 
     this.statusBarTeamYou = vscode.window.createStatusBarItem(
@@ -1298,20 +1298,20 @@ export class Axiode {
         const jsonData: any = await response.json();
         const data = jsonData?.data;
         if (data) this.hasTeamFeatures = data.has_team_features;
-        let output = data?.grand_total?.text;
-        if (
-          vscode.workspace.getConfiguration().get('axiode.status_bar_hide_categories') != 'true' &&
-          data?.categories?.length > 1
-        ) {
-          output = data.categories.map((x: any) => x.text + ' ' + x.name).join(', ');
+        let textOutput = data?.grand_total?.text;
+        let tooltipOutput = "Axiode: Today's coding time. Click to visit dashboard.";
+        
+        if (data?.categories?.length > 1) {
+          tooltipOutput = data.categories.map((x: any) => x.name + ': ' + x.text).join('\\n');
         }
-        if (output && output.trim()) {
+
+        if (textOutput && textOutput.trim()) {
           if (this.showCodingActivity) {
-            this.updateStatusBarText(output.trim());
-            this.updateStatusBarTooltip("Axiode: Today's coding time. Click to visit dashboard.");
+            this.updateStatusBarText(textOutput.trim());
+            this.updateStatusBarTooltip(tooltipOutput);
           } else {
             this.updateStatusBarText();
-            this.updateStatusBarTooltip(output.trim());
+            this.updateStatusBarTooltip(textOutput.trim());
           }
         } else {
           this.updateStatusBarText();

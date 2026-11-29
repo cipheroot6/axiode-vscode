@@ -74,7 +74,7 @@ export enum LogLevel {
   ERROR,
 }
 
-export const DEFAULT_API_URL = 'https://axiode.vercel.app/api/v1';
+export const DEFAULT_API_URL = 'https://axiode-heartbeat-api.axiode.workers.dev/api/v1';
 export const TIME_BETWEEN_HEARTBEATS_MS = 120000;
 export const SEND_BUFFER_SECONDS = 30;
 export const AI_RECENT_PASTES_TIME_MS = 500;
